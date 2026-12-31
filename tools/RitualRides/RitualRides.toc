@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Ritual Rides (retired - now in WarlockExpress)
+## Notes: Ritual Rides is now part of WarlockExpress. This empty addon only keeps your saved Ritual Rides data loadable so WarlockExpress can copy it over. Delete this folder once every account has logged in with WarlockExpress 2.0.
+## Author: Ritual Rides
+## Version: 1.5.0
+## SavedVariables: RitualRidesDB
+
+Core.lua

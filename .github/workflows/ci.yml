@@ -1,0 +1,61 @@
+# Checks on every push to main and every pull request: syntax, globals and bytecode (tools/check.lua) and the backup
+# channel's tests. The whole fake-game suite (thousands of tests, inherited from Wuber) runs by hand: Actions, checks,
+# Run workflow, with "suite" ticked; it is split over 8 runners.
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "also run the whole test suite"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
+      - name: Syntax, globals and bytecode
+        run: lua5.1 tools/check.lua
+      - name: The backup channel's tests
+        run: |
+          lua5.1 tests/run.lua "express: " | tee "$RUNNER_TEMP/express.log"
+          if grep -q '^FAIL  express' "$RUNNER_TEMP/express.log"; then exit 1; fi
+          grep -q '^PASS  express' "$RUNNER_TEMP/express.log"
+      - name: The TOC and W.APP_VERSION agree
+        run: |
+          toc=$(grep -m1 '^## Version:' WarlockExpress/WarlockExpress.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
+          app=$(grep -m1 '^W.APP_VERSION' WarlockExpress/Core/Base.lua | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "toc $toc, app $app"; [ "$toc" = "$app" ]
+  suite:
+    if: github.event_name == 'workflow_dispatch' && inputs.suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
+      - name: Shard ${{ matrix.shard }} of 8
+        run: |
+          lua5.1 tests/run.lua --shard ${{ matrix.shard }}/8 > shard.log 2>&1 || true
+          grep -c '^PASS' shard.log || true
+          if grep '^FAIL' shard.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard.log

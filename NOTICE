@@ -1,0 +1,69 @@
+WarlockExpress
+Copyright (c) 2026 the WarlockExpress authors. Licensed under the GNU General Public License, version 3 only
+(SPDX: GPL-3.0-only). The full text is in LICENSE; the release zip carries a copy as WarlockExpress/LICENSE.
+
+WarlockExpress is a modified version ("fork") of Wuber (https://github.com/WuberAddon/wuber, release 4.2.0,
+commit f4aa6ca0ac08060a9aef9475abd73c8d6741bc67), Copyright (c) 2026 Anita Lift, licensed GPL-3.0-only.
+As GPL-3.0 section 5 asks, here is what was changed, and when:
+  2026-12-31 (WarlockExpress 0.0.1)
+  - Renamed: the addon folder, title, saved variables (WExpressDB), global frame names (WExpress...), slash commands
+    (/wx, /wexpress), key bindings and the words players see.
+  - Kept compatible: the network protocol (the WUBER message prefix, protocol level 4.2.0 on the wire) and Wuber's own
+    channel names, so WarlockExpress hears Wuber and Wyft riders and drivers.
+  - Added: Net/Express.lua, WarlockExpress's own backup channels (WExpressAH, WExpressBH, ... / WExpressAA, ...), with the
+    hooks for it in Net/Transport.lua, Net/Inbox.lua and Net/Beacons.lua; tests/express/.
+  - Changed: the default theme's colours ("Express"), the icon, splash badge, header, wordmark and window backdrops (new
+    art drawn by tools/brand/make_art.py); Wuber's update notice is off (Net/Update.lua); the version shown is
+    WarlockExpress's own (W.APP_VERSION).
+  - Removed: the Wuber logo and brand art (brand/), the website (site/), the streamer kit and Wuber's CI and release
+    workflows; new GitHub workflows in .github/workflows.
+
+WarlockExpress is released without any warranty; see the licence.
+
+WarlockExpress is not made, endorsed or supported by the authors of Wuber. "Wuber" names the upstream project and the
+network WarlockExpress is compatible with; no Wuber logo or wordmark is included.
+
+The upstream notice follows, unchanged except that the brand art it names (brand/) is not part of this repository.
+--------------------------------------------------------------------------------------------------------------------
+
+Wuber
+Copyright (c) 2026 Anita Lift. Licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only).
+The full text is in LICENSE; the release zip carries a copy as Wuber/LICENSE.
+
+Wuber is released without any warranty; see the licence. Old tagged releases (before this change) stay under the MIT License.
+
+What the licence covers, and what it does not:
+
+  Code: every Lua, XML, Python and JavaScript file written for Wuber (Wuber/, lab/, tools/, tests/) is under the GPL-3.0-only.
+
+  Art and logo: the textures in Wuber/Media (drawn by the scripts in tools/ or by the author), the Wuber logo and wordmark in
+  brand/ and any sound are NOT relicensed by this change. They stay under the terms they were published with (textures: the MIT
+  License as in the old releases; logo and wordmark: the author's own terms, shown only to name Wuber). The scripts that draw the
+  textures are code and are GPL-3.0-only. See docs/THIRD-PARTY.md.
+
+Third-party material included in this repository (the full list, with licences and what is shipped, is docs/THIRD-PARTY.md):
+
+  Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-Bold.ttf in Wuber/Media/fonts/)
+    Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+    Licensed under the SIL Open Font License, Version 1.1. The licence text is in Wuber/Media/fonts/OFL.txt.
+    The fonts keep that licence; it allows them to be bundled with GPL software. They are not relicensed.
+
+  Poppins (fonts inside tests/round1/, an old copy of the addon's media kept as a test fixture)
+    Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+    Licensed under the SIL Open Font License, Version 1.1, with its OFL.txt beside the fonts.
+    These fonts are not part of the current addon and are not shipped in a release.
+
+The wordmark in brand/wuber-logo*.png is set in Poppins (see above).
+
+Polestar (localisation code in Wuber/Core/Locale.lua and tools/i18n/i18n.lua, and the layout of Wuber/Locales/)
+    Copyright (c) 2026 The Polestar authors. Licensed under the GNU General Public License, version 3.
+    Adapted and modified for Wuber; each such file's header says what was taken and what changed. The game-term rows of
+    docs/localisation/glossary.lua from flight path on come from Polestar's data/i18n/glossary. No Polestar art,
+    textures, fonts, guide text or names data is included. See docs/THIRD-PARTY.md.
+
+World of Warcraft, Blizzard Entertainment and related names are trademarks of Blizzard Entertainment, Inc. Wuber is a
+fan-made addon. It is not made, endorsed or supported by Blizzard. Wuber ships no Blizzard art or data files; it uses the
+game's own interface at run time.
+
+Wuber can use the API of the OpenMap addon when that addon is installed. OpenMap is a separate project; Wuber is not
+affiliated with it and ships none of its code.
